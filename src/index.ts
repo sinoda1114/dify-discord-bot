@@ -54,21 +54,6 @@ interface DifyRequestBody {
   stream: boolean;
 }
 
-interface DiscordInteraction {
-  type: InteractionType;
-  application_id: string;
-  token: string;
-  member: {
-    user: {
-      id: string;
-    };
-  };
-  data?: {
-    options?: Array<{
-      value: string;
-    }>;
-  };
-}
 
 class DifyAPIError extends Error {
   constructor(
@@ -93,7 +78,6 @@ async function sendFollowupMessage(
   applicationId: string,
   token: string,
   content: string,
-  env: Env,
 ): Promise<void> {
   console.log("Sending followup message:", { applicationId, content });
   const response = await fetch(
@@ -227,8 +211,7 @@ export default {
               await sendFollowupMessage(
                 interaction.application_id,
                 interaction.token,
-                `<@${interaction.member.user.id}>さん、${answer.answer.slice(0, MAX_MESSAGE_LENGTH)}`,
-                env
+                `<@${interaction.member.user.id}>さん、${answer.answer.slice(0, MAX_MESSAGE_LENGTH)}`
               );
             } catch (error) {
               // Dify APIエラー時のフォールバック応答
@@ -236,8 +219,7 @@ export default {
               await sendFollowupMessage(
                 interaction.application_id,
                 interaction.token,
-                ERROR_MESSAGES.FETCH_FAILED,
-                env
+                ERROR_MESSAGES.FETCH_FAILED
               );
             }
           })());
