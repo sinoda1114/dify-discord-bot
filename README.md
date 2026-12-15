@@ -9,7 +9,7 @@ Dify APIを使用したDiscord botです。このbotは、Discordのスラッシ
 
 ## セットアップ
 ### 必要条件
-- Node.js (v16以上)
+- Node.js (v22.19.0以上。wrangler 4.173 以降の最低要件)
 - npm
 - Cloudflare Workers
 - Discordボットトークン
