@@ -15,11 +15,11 @@ Claude Code / Codex / Cursor 共通の入口です。運用ルールの詳細は
 - 検証は AI 自身が実行して PASS / FAIL を示す。ユーザーをテスターにしない。
 - lockfile をコミットし、依存は lockfile どおりに入れる（`npm ci` / `pnpm install --frozen-lockfile` / `uv sync --frozen` 等）。秘密情報をログ・出力・コミットに出さない。
 
-## このプロジェクト固有の値（TODO: 埋める）
+## このプロジェクト固有の値
 
 | 項目 | 値 |
 |---|---|
-| 目的 | |
-| 技術スタック | |
-| デプロイ先 / 本番 URL | |
+| 目的 | Discord の `/chat` に Dify の回答を返す Bot |
+| 技術スタック | TypeScript、Cloudflare Workers、`node --test` |
+| デプロイ先 / 本番 URL | Cloudflare Workers（`dify-discord-bot`）。自動デプロイはなく、`npx wrangler deploy` を手で実行する |
 | タスク管理（Project 板） | |

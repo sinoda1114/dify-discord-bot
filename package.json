@@ -8,7 +8,8 @@
     "deploy": "wrangler deploy",
     "build": "tsc",
     "format": "prettier --write 'src/**/*.{js,ts}'",
-    "lint": "eslint \"src/**/*.{js,ts}\""
+    "lint": "eslint \"src/**/*.{js,ts}\"",
+    "test": "node --test test/*.test.mjs"
   },
   "engines": {
     "node": ">=22.19.0"
@@ -23,16 +24,15 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "discord-interactions": "^3.4.0"
+    "discord-interactions": "^4.4.0"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261129.1",
-    "@types/node": "^20.11.5",
-    "@typescript-eslint/eslint-plugin": "^8.74.0",
-    "@typescript-eslint/parser": "^8.74.0",
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
     "eslint": "^8.57.1",
-    "prettier": "^3.2.4",
-    "typescript": "^5.3.3",
-    "wrangler": "^4.169.0"
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.177.0"
   }
 }
